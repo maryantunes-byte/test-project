@@ -123,6 +123,92 @@ body.mobile .phone{border-radius:0;box-shadow:none}
 .pc .px .st.r{color:#c4161c}.pc .px .st.a{color:#a85d00}
 .pc .px .dt{display:block;color:#5a6373}
 .pc>.ic{width:20px;height:20px;flex:none;color:#10151f}
+/* ---- ecrã Carteira e detalhe do cartão ---- */
+.phone.wopen .top{opacity:0}
+.top{transition:opacity .2s}
+.wal,.wdet{position:absolute;inset:0;visibility:hidden}
+.wal{z-index:29;background:linear-gradient(180deg,#eceff3 0,#f5f4f0 260px,var(--sheet) 100%);opacity:0;transition:opacity .22s,visibility 0s .22s}
+.wal.show{opacity:1;visibility:visible;transition:opacity .22s}
+.wdet{z-index:31;transition:visibility 0s .5s}
+.wdet.show{visibility:visible;transition:visibility 0s}
+.wdet.nt *{transition:none!important}
+.dbg{position:absolute;inset:0;background:linear-gradient(180deg,#eceff3 0,#f5f4f0 260px,var(--sheet) 100%);opacity:0;transition:opacity .35s}
+.wdet.show .dbg{opacity:1}
+.wal>.status,.wdet>.status{z-index:4;background:#eceff3;height:44px}
+.wdet>.status{opacity:0;transition:opacity .3s}
+.wdet.show>.status{opacity:1}
+.dx,.dqr{opacity:0;transition:opacity .2s,transform .3s}
+.dqr{transform:scale(.8)}
+.wdet.show .dx,.wdet.show .dqr{opacity:1;transition-delay:.22s}
+.wdet.show .dqr{transform:none}
+.dwrap{transform-origin:0 0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,1));transition:transform .5s cubic-bezier(.22,.8,.3,1);filter:drop-shadow(0 0 1px rgba(25,45,100,.3)) drop-shadow(0 2px 6px rgba(25,45,100,.14))}
+.wdet.show .dwrap{transform:none}
+.dcard{clip-path:inset(0 0 var(--bh,100px) 0 round 20px);transition:clip-path .5s cubic-bezier(.22,.8,.3,1)}
+.wdet.show .dcard{clip-path:inset(0 0 0 0 round 20px)}
+.dacts,.dinfo{opacity:0;transform:translateY(32px);transition:opacity .25s,transform .45s cubic-bezier(.22,.8,.3,1)}
+.wdet.show .dacts,.wdet.show .dinfo{opacity:1;transform:none;transition-delay:.14s}
+.crd.hid{visibility:hidden}
+.wscroll,.dscroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+.wscroll::-webkit-scrollbar,.dscroll::-webkit-scrollbar{display:none}
+.wbody{position:relative;padding:54px 16px 118px}
+.wh{height:44px}
+.whd{position:absolute;left:0;top:0;width:360px;height:104px;z-index:3;pointer-events:none;background:linear-gradient(180deg,#eceff3 0,#eceff3 calc(100% - 14px),rgba(236,239,243,0) 100%)}
+.wh h1{font-size:20px;line-height:28px;font-weight:500;letter-spacing:.01em;color:#2a3142}
+.wbell{position:relative;width:44px;height:44px;border-radius:50%;background:#fbfaf7;box-shadow:0 1px 6px rgba(35,60,110,.1);display:grid;place-items:center;color:#10151f}
+.wbell .dot{position:absolute;left:28px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fbfaf7}
+.wtabs{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);height:44px;border-radius:22px;background:#e6e9ee;border:1px solid #dcdfe5}
+.wtabs button{border-radius:22px;font-size:15px;font-weight:500;color:var(--blue)}
+.wtabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.wact{margin-top:2px;display:flex;justify-content:space-between}
+.wact button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--blue)}
+.wact .ic{width:22px;height:22px}
+.wstack{position:relative;height:288px;margin-top:7px}
+.wc2{position:absolute;left:0;width:328px;height:197px;padding:13px 17px}
+.wc2 h3{font-size:19px;line-height:26px}
+.wc2 .wn{font-size:16px;line-height:26px}
+.wc2 .wd{font-size:16px;line-height:24px}
+.wc2 .wv{left:17px;bottom:25px;font-size:15px}
+.wc2 .qr{width:44px;height:44px}
+.wc2 .qr .ic{width:26px;height:26px}
+.wc2.fr{cursor:pointer}
+.wc2:not(.fr) .wn,.wc2:not(.fr) .wd,.wc2:not(.fr) .wv{visibility:hidden}
+.wdocs{position:relative;height:244px;margin:32px 3px 0}
+.wdoc{position:absolute;left:0;right:0;height:130px;border-radius:20px;padding:12px 17px;background:linear-gradient(180deg,#bfd8f4 0,#dfebf5 100%);border:1px solid rgba(255,255,255,.7);box-shadow:0 -1px 4px rgba(35,75,150,.1);display:flex;justify-content:space-between;align-items:flex-start;color:#1a1a1a}
+.wdoc b{font-size:18px;line-height:26px;font-weight:700}
+.wdoc span{font-size:14px;line-height:20px;margin-top:3px;color:#4a5568}
+.wdoc.d1{height:160px;flex-wrap:wrap;align-content:flex-start}
+.wdoc.d1 p{width:100%;font-size:16px;line-height:24px;font-weight:700;margin-top:6px;color:#1d2740}
+.wdoc.d1 p+p{font-size:15px;font-weight:400;margin-top:0;color:#2c3a58}
+.dx{position:absolute;left:16px;top:54px;z-index:5;width:44px;height:44px;border-radius:50%;background:#fbfaf7;box-shadow:0 1px 6px rgba(35,60,110,.12);display:grid;place-items:center;color:#10151f}
+.dbody{padding:125px 16px 76px}
+.dcard{border-radius:20px;overflow:hidden;background:#fff}
+.dtop{position:relative;height:197px;padding:13px 17px;color:#fff}
+.dtop h3{font-size:19px;line-height:26px;font-weight:700;position:relative}
+.dtop .wn{font-size:16px;line-height:26px;font-weight:700;position:relative}
+.dtop .wd{font-size:16px;line-height:24px;position:relative}
+.dtop .wv{position:absolute;left:17px;bottom:25px;font-size:15px;line-height:20px}
+.dtop .cf{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,#171717 0,#171717 67%,#fff 67%)}
+.dtop .cf::after{content:"";position:absolute;top:0;left:71.6%;height:100%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#f7de48}
+.dban{display:flex;align-items:center;gap:8px;width:100%;padding:14px 13px;text-align:left;color:#fff;background:linear-gradient(100deg,#04060d 0,#0b1b4d 38%,#2a56b8 100%)}
+.dban .sp{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;flex:none}
+.dban .sp .ic{width:18px;height:18px}
+.dban .tx{flex:1;min-width:0}
+.dban b{display:block;font-size:15px;line-height:22px;font-weight:700}
+.dban span.t{display:block;font-size:14px;line-height:20px}
+.dban .ar{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;flex:none}
+.dban .ar .ic{width:18px;height:18px}
+.dacts{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr)}
+.dacts button{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--blue);font-size:14px;line-height:18px;font-weight:500;text-align:center;padding:0 2px}
+.dacts .c{width:54px;height:54px;border-radius:50%;background:#fbfaf7;border:1px solid rgba(18,30,59,.06);display:grid;place-items:center}
+.dacts .c .ic{width:26px;height:26px}
+.dinfo{margin:20px 0 0;padding:2px 16px;border-radius:20px;background:#fff;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.dinfo div{padding:14px 0;border-bottom:1px solid #e8eaee}
+.dinfo div:nth-last-child(-n+2){border-bottom:0}
+.dinfo dt{font-size:14px;line-height:20px;color:#5b6478}
+.dinfo dd{margin:6px 0 0;font-size:16px;line-height:24px;color:#1d2740}
+.dqr{position:absolute;right:8px;bottom:12px;z-index:5;width:60px;height:60px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(36,86,216,.4)}
+.dqr .ic{width:32px;height:32px}
+@media (prefers-reduced-motion:reduce){.wal,.wdet,.top,.dbg,.dwrap,.dcard,.dacts,.dinfo,.dx,.dqr{transition:none!important}}
 /* ---- conversa: renovação do Cartão de Cidadão ---- */
 .cs{position:absolute;left:50px;top:82px;width:260px;text-align:center;font-size:14px;line-height:20px;color:#4a5568;opacity:0;white-space:nowrap}
 .prg{position:absolute;left:24px;right:24px;top:110px;display:flex;gap:4px;opacity:0;pointer-events:none}
@@ -235,17 +321,21 @@ body.mobile .phone{border-radius:0;box-shadow:none}
   box-shadow:0 -1px 0 rgba(255,255,255,.7) inset;will-change:transform;overflow:hidden}
 .sheet-in{position:absolute;inset:0;will-change:transform}
 .cards{position:absolute;left:0;top:27px;width:360px;height:174px;touch-action:pan-y}
-.wcard{position:absolute;left:0;top:0;width:293px;height:174px;border-radius:14px;padding:11px 13px;cursor:pointer;transform-origin:50% 0;box-shadow:0 1px 6px rgba(25,45,100,.1);
+.wcard{position:absolute;left:0;top:0;width:293px;height:174px;cursor:pointer;transform-origin:50% 0;
   transition:transform .38s cubic-bezier(.22,.8,.3,1)}
-.wcard h3{font-size:17px;line-height:24px;font-weight:700;color:#0f1f44}
-.wcard .wn{margin-top:1px;font-size:14px;line-height:24px;font-weight:700;color:#0f1f44}
-.wcard .wd{font-size:14px;line-height:22px;color:#1c2a4a}
-.wcard .wv{position:absolute;left:16px;bottom:13px;font-size:14px;line-height:20px;color:#2c3a58}
-.wcard.cc{background:linear-gradient(135deg,#c3d9f3 0%,#dcebfb 45%,#e7efee 100%)}
-.wcard.dl{background:linear-gradient(135deg,#ffd3df 0%,#ffe2e9 100%)}
-.wcard.ut{background:linear-gradient(135deg,#e8c053 0%,#f6d490 100%)}
-.qr{position:absolute;right:0;bottom:0;width:39px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;
-  box-shadow:0 0 0 5px var(--sheet)}
+.crd{padding:12px 15px;filter:drop-shadow(0 1px 3px rgba(25,45,100,.2));color:#fff}
+.crd .cf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.crd>:not(.cf):not(.qr):not(.wv){position:relative}
+.crd h3{font-size:17px;line-height:24px;font-weight:700}
+.crd .wn{margin-top:1px;font-size:14px;line-height:24px;font-weight:700}
+.crd .wd{font-size:14px;line-height:22px}
+.crd .wv{position:absolute;left:15px;bottom:23px;font-size:14px;line-height:20px}
+.crd.cc .cf{background:linear-gradient(90deg,var(--blue) 0,var(--blue) 67%,#fff 67%)}
+.crd.pn .cf{background:linear-gradient(90deg,#171717 0,#171717 67%,#fff 67%)}
+.crd.pn .cf::after{content:"";position:absolute;top:0;left:71.6%;height:100%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#f7de48}
+.crd.dl{color:#1a1a1a}
+.crd.dl .cf{background:#f1ceda}
+.qr{position:absolute;right:0;bottom:0;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(25,45,100,.25)}
 .qr .ic{width:24px;height:24px}
 .dots{position:absolute;left:0;top:209px;width:360px;display:flex;justify-content:center;align-items:center;gap:4px;height:6px}
 .dots i{display:block;width:6px;height:6px;border-radius:3px;background:#8e97a5;transition:width .25s}
@@ -396,6 +486,13 @@ body.mobile .side,body.narrow .side{display:none}
   <symbol id="i-plane" viewBox="0 0 256 256"><path d="M185.33,114.21l29.14-27.42.17-.17a32,32,0,0,0-45.26-45.26c0,.06-.11.11-.17.17L141.79,70.67l-83-30.2a8,8,0,0,0-8.39,1.86l-24,24a8,8,0,0,0,1.22,12.31l63.89,42.59L76.69,136H56a8,8,0,0,0-5.65,2.34l-24,24A8,8,0,0,0,29,175.42l36.82,14.73,14.7,36.75.06.16a8,8,0,0,0,13.18,2.47l23.87-23.88A8,8,0,0,0,120,200V179.31l14.76-14.76,42.59,63.89a8,8,0,0,0,12.31,1.22l24-24a8,8,0,0,0,1.86-8.39Zm-.07,97.23-42.59-63.88A8,8,0,0,0,136.8,144c-.27,0-.53,0-.79,0a8,8,0,0,0-5.66,2.35l-24,24A8,8,0,0,0,104,176v20.69L90.93,209.76,79.43,181A8,8,0,0,0,75,176.57l-28.74-11.5L59.32,152H80a8,8,0,0,0,5.66-2.34l24-24a8,8,0,0,0-1.22-12.32L44.56,70.74l13.5-13.49,83.22,30.26a8,8,0,0,0,8.56-2L180.78,52.6A16,16,0,0,1,203.4,75.23l-32.87,30.93a8,8,0,0,0-2,8.56l30.26,83.22Z"/></symbol>
   <symbol id="i-renew" viewBox="0 0 256 256"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></symbol>
   <symbol id="i-scan" viewBox="0 0 256 256"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm88,116a72,72,0,1,1,72-72A72.08,72.08,0,0,1,128,200Zm56-72a56,56,0,1,0-56,56A56.06,56.06,0,0,0,184,128Zm-68-12a12,12,0,1,0-12,12A12,12,0,0,0,116,116Zm36-12a12,12,0,1,0,12,12A12,12,0,0,0,152,104Zm-5.29,42c-3.81,3.37-12,6-18.71,6s-14.9-2.63-18.71-6a8,8,0,1,0-10.58,12c7.83,6.91,20.35,10,29.29,10s21.46-3.09,29.29-10a8,8,0,1,0-10.58-12Z"/></symbol>
+  <symbol id="i-wallet-f" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm-36,80a12,12,0,1,1,12-12A12,12,0,0,1,180,144Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 256 256"><path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+  <symbol id="i-share-n" viewBox="0 0 256 256"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></symbol>
 </svg>
 
 <div class="fit" id="fit">
@@ -452,17 +549,17 @@ body.mobile .side,body.narrow .side{display:none}
         <section class="sheet" id="sheet" aria-label="Documentos e acessos rápidos">
           <div class="sheet-in" id="sheetIn">
           <div class="cards" id="cards" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Documentos da carteira">
-            <article class="wcard cc" data-t="Cartão de Cidadão" aria-label="Cartão de Cidadão, 1 de 3">
-              <h3>Cartão de Cidadão</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
+            <article class="crd wcard pn" data-t="Passe Navegante" aria-label="Passe Navegante, 1 de 3">
+              <span class="cf" aria-hidden="true"></span><h3>Passe Navegante</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
+              <button class="qr" data-t="Código QR do Passe Navegante" aria-label="Mostrar código QR do Passe Navegante"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
+            </article>
+            <article class="crd wcard cc" data-t="Cartão de Cidadão" aria-label="Cartão de Cidadão, 2 de 3">
+              <span class="cf" aria-hidden="true"></span><h3>Cartão de Cidadão</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
               <button class="qr" data-t="Código QR do Cartão de Cidadão" aria-label="Mostrar código QR do Cartão de Cidadão"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
             </article>
-            <article class="wcard dl" data-t="Carta de Condução" aria-label="Carta de Condução, 2 de 3">
-              <h3>Carta de Condução</h3><p class="wn">Beatriz Gomes</p><p class="wd">L-1234567 8</p><p class="wv">Válido até 11/2029</p>
+            <article class="crd wcard dl" data-t="Carta de Condução" aria-label="Carta de Condução, 3 de 3">
+              <span class="cf" aria-hidden="true"></span><h3>Carta de Condução</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
               <button class="qr" data-t="Código QR da Carta de Condução" aria-label="Mostrar código QR da Carta de Condução"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
-            </article>
-            <article class="wcard ut" data-t="Cartão de Utente" aria-label="Cartão de Utente, 3 de 3">
-              <h3>Cartão de Utente</h3><p class="wn">Beatriz Gomes</p><p class="wd">123 456 789</p><p class="wv">Válido até 03/2031</p>
-              <button class="qr" data-t="Código QR do Cartão de Utente" aria-label="Mostrar código QR do Cartão de Utente"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
             </article>
           </div>
           <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -534,6 +631,61 @@ body.mobile .side,body.narrow .side{display:none}
     <button class="nav-btn" style="left:279.5px" data-t="Perfil"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Perfil</button>
   </nav></div>
   <button class="ai" id="ai" data-t="Assistente virtual" aria-label="Assistente virtual"><svg class="ic fill" aria-hidden="true"><use href="#i-spark"/></svg></button>
+  <!-- ecrã Carteira -->
+  <section class="wal" id="wal" aria-label="Carteira" inert>
+    <div class="wscroll" id="wscroll"><div class="wbody">
+      <div class="wh" aria-hidden="true"></div>
+      <div class="wtabs" role="tablist" aria-label="Tipo de documentos">
+        <button type="button" role="tab" aria-selected="true">Meus</button><button type="button" role="tab" aria-selected="false">Outros</button><button type="button" role="tab" aria-selected="false">Bens</button><button type="button" role="tab" aria-selected="false">Faturas</button>
+      </div>
+      <div class="wact"><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Filtrar</button></div>
+      <div class="wstack" id="wstack" role="group" aria-label="Os meus cartões">
+        <article class="crd wc2 cc" style="top:0px" data-card="cc" aria-label="Cartão de Cidadão" aria-hidden="true">
+          <span class="cf" aria-hidden="true"></span><h3>Cartão de Cidadão</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
+          <button type="button" class="qr" aria-label="Mostrar código QR" tabindex="-1" style="opacity:0;pointer-events:none"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
+        </article>
+        <article class="crd wc2 dl" style="top:46px" data-card="dl" aria-label="Carta de Condução" aria-hidden="true">
+          <span class="cf" aria-hidden="true"></span><h3>Carta de Condução</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
+          <button type="button" class="qr" aria-label="Mostrar código QR" tabindex="-1" style="opacity:0;pointer-events:none"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
+        </article>
+        <article class="crd wc2 pn fr" style="top:91px" data-card="pn" aria-label="Passe Navegante" role="button" tabindex="0">
+          <span class="cf" aria-hidden="true"></span><h3>Passe Navegante</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p>
+          <button type="button" class="qr" aria-label="Mostrar código QR"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
+        </article>
+      </div>
+      <div class="wdocs">
+        <div class="wdoc" style="top:0"><b>Documento 3</b><span>Válido até 05/2030</span></div>
+        <div class="wdoc" style="top:42px"><b>Documento 2</b><span>Válido até 05/2030</span></div>
+        <div class="wdoc d1" style="top:84px"><b>Documento 1</b><span>Válido até 05/2030</span><p>Beatriz Gomes</p><p>12345678 9 ZZ0</p></div>
+      </div>
+    </div></div>
+    <header class="whd"><h1 class="hello">Carteira</h1><button type="button" class="bell" aria-label="Notificações, 1 por ler"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="dot"></span></button></header>
+  </section>
+
+  <!-- detalhe do cartão -->
+  <section class="wdet" id="wdet" aria-label="Passe Navegante" inert>
+    <div class="dbg"></div>
+    <button type="button" class="dx" id="dx" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="dscroll" id="dscroll"><div class="dbody">
+      <div class="dwrap"><div class="dcard">
+        <div class="dtop"><span class="cf" aria-hidden="true"></span><h3>Passe Navegante</h3><p class="wn">Beatriz Gomes</p><p class="wd">12345678 9 ZZ0</p><p class="wv">Válido até 05/2030</p></div>
+        <button type="button" class="dban"><span class="sp"><svg class="ic fill" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="tx"><b>Vamos renovar o seu passe?</b><span class="t">O seu passe vai expirar daqui a 1 mês. Quer iniciar a renovação?</span></span><span class="ar"><svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></button>
+      </div></div>
+      <div class="dacts">
+        <button type="button"><span class="c"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg></span>Destacar documento</button>
+        <button type="button"><span class="c"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span>Mais informação</button>
+        <button type="button"><span class="c"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span>Gerar PDF</button>
+        <button type="button"><span class="c"><svg class="ic" aria-hidden="true"><use href="#i-share-n"/></svg></span>Partilhar</button>
+      </div>
+      <dl class="dinfo">
+        <div><dt>Nome(s)</dt><dd>Beatriz</dd></div><div><dt>Apelidos(s)</dt><dd>Silva Gomes</dd></div>
+        <div><dt>Número cartão</dt><dd>12334345 9 ZW1</dd></div><div><dt>Data de validade</dt><dd>01.02.2030</dd></div>
+        <div><dt>Sexo</dt><dd>Feminino</dd></div><div><dt>Altura</dt><dd>1,60 m</dd></div>
+      </dl>
+    </div></div>
+    <button type="button" class="dqr" aria-label="Mostrar código QR do Passe Navegante"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></button>
+  </section>
+
   <div class="home-ind" aria-hidden="true"></div>
   <!-- conversa -->
   <div class="thr" id="thr" role="log" aria-live="polite" aria-label="Conversa com a AMALIA" inert></div>
@@ -721,7 +873,7 @@ body.mobile .side,body.narrow .side{display:none}
   /* arrastar com o rato em ecrãs largos (toque usa o scroll nativo) */
   var phone = $('#phone'), drag = null, suppress = false;
   phone.addEventListener('pointerdown', function(e){
-    if(e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('input') || mode !== 'home' || busy) return;
+    if(e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('input') || mode !== 'home' || busy || pane !== 'home') return;
     drag = {x:e.clientX, y:e.clientY, st:scroller.scrollTop, mode:null, blue:!e.target.closest('#sheet, #navwrap, #ai')};
   });
   window.addEventListener('pointermove', function(e){
@@ -767,7 +919,7 @@ body.mobile .side,body.narrow .side{display:none}
   });
 
   /* carrossel de cartões, em ciclo */
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.wcard'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cards .wcard'));
   var dots = Array.prototype.slice.call(document.querySelectorAll('#dots i'));
   var wrap = $('#cards'), n = cards.length, idx = 0, X0 = 33.5, STEP = 309;
   var cDrag = null, cSuppress = false;
@@ -824,16 +976,18 @@ body.mobile .side,body.narrow .side{display:none}
     if(cSuppress) return;
     var c = e.target.closest('.wcard'); if(!c) return;
     var qr = e.target.closest('.qr');
-    if(sp < .9){ if(c._off === 0){ say(qr ? qr.getAttribute('data-t') : c.getAttribute('data-t')); } return; }
+    if(sp < .9){ if(c._off === 0){ if(!qr && c.classList.contains('pn')) showPane('detail', 'home'); else say(qr ? qr.getAttribute('data-t') : c.getAttribute('data-t')); } return; }
     if(qr){ say(qr.getAttribute('data-t')); return; }
     if(c._off === -1){ go(-1); return; }
     if(c._off === 1){ go(1); return; }
+    if(c.classList.contains('pn')){ showPane('detail', 'home'); return; }
     say(c.getAttribute('data-t'));
   });
   wrap.addEventListener('keydown', function(e){
     if(sp < .9) return;
     if(e.key === 'ArrowRight'){ go(1); e.preventDefault(); }
     if(e.key === 'ArrowLeft'){ go(-1); e.preventDefault(); }
+    if(e.key === 'Enter'){ var fc = cards[idx]; if(fc && fc.classList.contains('pn')){ showPane('detail', 'home'); e.preventDefault(); } }
   });
 
   /* banners: arrastar com o rato, fechar, recalcular altura */
@@ -920,7 +1074,7 @@ body.mobile .side,body.narrow .side{display:none}
   function openChat(prompt, category){
     prompt = typeof prompt === 'string' ? prompt : '';
     category = typeof category === 'string' && CATS[category] ? category : null;
-    if(mode !== 'home' || busy) return;
+    if(mode !== 'home' || busy || pane !== 'home') return;
     if(scroller.scrollTop > 0){ scroller.scrollTo({top:0, behavior:'smooth'}); setTimeout(function(){ openChat(prompt, category); }, 380); return; }
     if(prompt){ qin.value = prompt; prefilled = prompt; }
     cat = category; catV = cat ? 1 : 0; if(cat) fillCat(cat);
@@ -934,7 +1088,7 @@ body.mobile .side,body.narrow .side{display:none}
     mode = 'home'; tweenQ(0, 460, function(){ cat = null; catV = 0; boxes.querySelectorAll('.sc').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); }); if(done) done(); });
   }
   phone.addEventListener('wheel', function(e){
-    if(mode !== 'home' || busy) return;
+    if(mode !== 'home' || busy || pane !== 'home') return;
     if(scroller.scrollTop <= 0 && !e.target.closest('#sheet, #navwrap, #ai') && (e.deltaY < 0 || pull > 0)){
       pull = Math.max(0, pull - e.deltaY * .5);
       setQ(pull / PULL);
@@ -943,7 +1097,7 @@ body.mobile .side,body.narrow .side{display:none}
     }
   }, {passive:false});
   phone.addEventListener('touchstart', function(e){
-    if(mode !== 'home' || busy){ ts = null; return; }
+    if(mode !== 'home' || busy || pane !== 'home'){ ts = null; return; }
     var t = e.touches[0]; ts = {x:t.clientX, y:t.clientY, st:scroller.scrollTop, axis:null, blue:!e.target.closest('#sheet, #navwrap, #ai')};
   }, {passive:true});
   phone.addEventListener('touchmove', function(e){
@@ -956,9 +1110,71 @@ body.mobile .side,body.narrow .side{display:none}
     else if(pull > 0){ pull = 0; setQ(0); }
   }, {passive:false});
   phone.addEventListener('touchend', function(){ if(ts){ if(pull > 0) release(); ts = null; } });
+
+  /* ---- Carteira: forma do cartão (recorte com o canto do QR), navegação e detalhe ---- */
+  var pane = 'home', hidT = 0;
+  function cardPath(w, h, qr, gap, r, f){
+    var x1 = w - qr - gap, y1 = h - qr - gap;
+    function A(rx, sw, x, y){ return 'A' + rx + ' ' + rx + ' 0 0 ' + sw + ' ' + x + ' ' + y; }
+    return 'path("M' + r + ' 0H' + (w - r) + A(r,1,w,r) + 'V' + (y1 - r) + A(r,1,w - r,y1) + 'H' + (x1 + f) + A(f,0,x1,y1 + f) +
+      'V' + (h - r) + A(r,1,x1 - r,h) + 'H' + r + A(r,1,0,h - r) + 'V' + r + A(r,1,r,0) + 'Z")';
+  }
+  [].forEach.call(document.querySelectorAll('#cards .crd .cf'), function(el){ el.style.clipPath = cardPath(293, 174, 40, 9, 12, 11); });
+  [].forEach.call(document.querySelectorAll('#wstack .crd .cf'), function(el){ el.style.clipPath = cardPath(328, 197, 44, 12, 14, 12); });
+  var wal = $('#wal'), wdet = $('#wdet'), wscroll = $('#wscroll'), dscroll = $('#dscroll');
+  [wal, wdet].forEach(function(el){ el.insertBefore(topEl.querySelector('.status').cloneNode(true), el.firstChild); });
+  var navBtns = navwrap.querySelectorAll('.nav-btn');
+  function setNav(i){
+    [].forEach.call(navBtns, function(b, k){
+      var on = k === i; b.classList.toggle('on', on);
+      if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    navBtns[0].querySelector('use').setAttribute('href', i === 0 ? '#i-home' : '#i-house2');
+    navBtns[2].querySelector('use').setAttribute('href', i === 2 ? '#i-wallet-f' : '#i-wallet');
+  }
+  var dOrigin = 'wallet', dEl = null, homePn = document.querySelector('#cards .pn');
+  function showPane(p, org){
+    if(p === pane) return;
+    var from = pane; pane = p;
+    var dv = p === 'detail';
+    if(dv) dOrigin = org || 'wallet';
+    var wlt = p === 'wallet' || (dv && dOrigin === 'wallet');
+    phone.classList.toggle('wopen', wlt);
+    if(wlt && from === 'home') wscroll.scrollTop = 0;
+    wal.classList.toggle('show', wlt); wal.inert = !wlt || dv;
+    clearTimeout(hidT);
+    if(dv){
+      dEl = dOrigin === 'home' ? homePn : front;
+      var pr = phone.getBoundingClientRect(), fr = dEl.getBoundingClientRect();
+      wdet.classList.add('nt');
+      wdet.style.setProperty('--ds', String(fr.width / scale / 328));
+      wdet.style.setProperty('--dx', ((fr.left - pr.left) / scale - 16) + 'px');
+      wdet.style.setProperty('--dy', ((fr.top - pr.top) / scale - 125) + 'px');
+      wdet.style.setProperty('--bh', wdet.querySelector('.dban').offsetHeight + 'px');
+      dscroll.scrollTop = 0;
+      void wdet.offsetWidth; wdet.classList.remove('nt'); void wdet.offsetWidth;
+      dEl.classList.add('hid');
+    } else if(from === 'detail'){
+      dscroll.scrollTop = 0;
+      var el = dEl; hidT = setTimeout(function(){ if(el) el.classList.remove('hid'); }, 480);
+    }
+    wdet.classList.toggle('show', dv); wdet.inert = !dv;
+    scroller.inert = p !== 'home'; topEl.inert = p !== 'home';
+    setNav(wlt ? 2 : 0);
+    if(dv) $('#dx').focus({preventScroll:true});
+    else if(from === 'detail'){ var f = (dOrigin === 'home' ? homePn.querySelector('.qr') : wal.querySelector('.fr')); if(f) f.focus({preventScroll:true}); }
+  }
+  function closeDetail(){ showPane(dOrigin === 'home' ? 'home' : 'wallet'); }
+  navBtns[0].addEventListener('click', function(){ if(mode === 'home') showPane('home'); });
+  navBtns[2].addEventListener('click', function(){ if(mode === 'home' && !busy) showPane('wallet'); });
+  var front = wal.querySelector('.fr');
+  front.addEventListener('click', function(){ showPane('detail'); });
+  front.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showPane('detail'); } });
+  $('#dx').addEventListener('click', closeDetail);
+  ai.addEventListener('click', function(){ if(pane !== 'home') showPane('home'); });
   ai.addEventListener('click', openChat);
   cback.addEventListener('click', function(){ if(threadOn) endThread(); else closeChat(); });
-  addEventListener('keydown', function(e){ if(e.key === 'Escape'){ if(threadOn) endThread(); else closeChat(); } });
+  addEventListener('keydown', function(e){ if(e.key === 'Escape' && pane === 'detail'){ closeDetail(); return; } if(e.key === 'Escape'){ if(threadOn) endThread(); else closeChat(); } });
 
   /* estados no painel lateral */
   $('#s0').addEventListener('click', function(){ closeChat(function(){ scroller.scrollTo({top:0, behavior:'smooth'}); }); });
